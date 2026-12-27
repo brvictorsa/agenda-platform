@@ -1,0 +1,1497 @@
+[
+  {
+    "id": "renameColumn.organizations.createdAt",
+    "label": "Rename column \"organizations\".\"createdAt\" to \"created_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "created_at",
+        "table": "organizations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"createdAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "createdAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"createdAt\" on \"organizations\""
+        }
+      },
+      {
+        "description": "ensure column \"created_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"created_at\" on \"organizations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"createdAt\" to \"created_at\"",
+        "sql": "ALTER TABLE \"public\".\"organizations\" RENAME COLUMN \"createdAt\" TO \"created_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"created_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"created_at\" on \"organizations\""
+        }
+      },
+      {
+        "description": "verify column \"createdAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "createdAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"createdAt\" on \"organizations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.organizations.updatedAt",
+    "label": "Rename column \"organizations\".\"updatedAt\" to \"updated_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_at",
+        "table": "organizations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updatedAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updatedAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updatedAt\" on \"organizations\""
+        }
+      },
+      {
+        "description": "ensure column \"updated_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"updated_at\" on \"organizations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"updatedAt\" to \"updated_at\"",
+        "sql": "ALTER TABLE \"public\".\"organizations\" RENAME COLUMN \"updatedAt\" TO \"updated_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_at\" on \"organizations\""
+        }
+      },
+      {
+        "description": "verify column \"updatedAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updatedAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"updatedAt\" on \"organizations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.aggregateId",
+    "label": "Rename column \"outbox_messages\".\"aggregateId\" to \"aggregate_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "aggregate_id",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"aggregateId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregateId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"aggregateId\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"aggregate_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregate_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"aggregate_id\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"aggregateId\" to \"aggregate_id\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"aggregateId\" TO \"aggregate_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"aggregate_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregate_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"aggregate_id\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"aggregateId\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregateId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"aggregateId\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.aggregateType",
+    "label": "Rename column \"outbox_messages\".\"aggregateType\" to \"aggregate_type\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "aggregate_type",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"aggregateType\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregateType"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"aggregateType\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"aggregate_type\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregate_type"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"aggregate_type\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"aggregateType\" to \"aggregate_type\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"aggregateType\" TO \"aggregate_type\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"aggregate_type\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregate_type"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"aggregate_type\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"aggregateType\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "aggregateType"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"aggregateType\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.outbox_messages.outbox_messages_aggregateType_aggregateId_idx_816576d9.rename",
+    "label": "Rename index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\" to \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\" on \"outbox_messages\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_aggregateType_aggregateId_idx_816576d9\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\""
+        }
+      },
+      {
+        "description": "ensure index \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\" to \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\"",
+        "sql": "ALTER INDEX \"public\".\"outbox_messages_aggregateType_aggregateId_idx_816576d9\" RENAME TO \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"outbox_messages_aggregate_type_aggregate_id_idx_ec81b17b\""
+        }
+      },
+      {
+        "description": "verify index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_aggregateType_aggregateId_idx_816576d9\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"outbox_messages_aggregateType_aggregateId_idx_816576d9\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.eventType",
+    "label": "Rename column \"outbox_messages\".\"eventType\" to \"event_type\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "event_type",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"eventType\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "eventType"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"eventType\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"event_type\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "event_type"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"event_type\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"eventType\" to \"event_type\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"eventType\" TO \"event_type\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"event_type\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "event_type"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"event_type\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"eventType\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "eventType"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"eventType\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.eventVersion",
+    "label": "Rename column \"outbox_messages\".\"eventVersion\" to \"event_version\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "event_version",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"eventVersion\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "eventVersion"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"eventVersion\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"event_version\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "event_version"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"event_version\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"eventVersion\" to \"event_version\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"eventVersion\" TO \"event_version\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"event_version\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "event_version"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"event_version\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"eventVersion\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "eventVersion"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"eventVersion\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.lastError",
+    "label": "Rename column \"outbox_messages\".\"lastError\" to \"last_error\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "last_error",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"lastError\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "lastError"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"lastError\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"last_error\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "last_error"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"last_error\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"lastError\" to \"last_error\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"lastError\" TO \"last_error\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"last_error\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "last_error"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"last_error\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"lastError\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "lastError"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"lastError\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.occurredAt",
+    "label": "Rename column \"outbox_messages\".\"occurredAt\" to \"occurred_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "occurred_at",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"occurredAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurredAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"occurredAt\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"occurred_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurred_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"occurred_at\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"occurredAt\" to \"occurred_at\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"occurredAt\" TO \"occurred_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"occurred_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurred_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"occurred_at\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"occurredAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurredAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"occurredAt\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.outbox_messages.outbox_messages_status_occurredAt_idx_5ecd7474.rename",
+    "label": "Rename index \"outbox_messages_status_occurredAt_idx_5ecd7474\" to \"outbox_messages_status_occurred_at_idx_41c87a5e\" on \"outbox_messages\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "outbox_messages_status_occurred_at_idx_41c87a5e",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"outbox_messages_status_occurredAt_idx_5ecd7474\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_status_occurredAt_idx_5ecd7474\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"outbox_messages_status_occurredAt_idx_5ecd7474\""
+        }
+      },
+      {
+        "description": "ensure index \"outbox_messages_status_occurred_at_idx_41c87a5e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_status_occurred_at_idx_41c87a5e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"outbox_messages_status_occurred_at_idx_41c87a5e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"outbox_messages_status_occurredAt_idx_5ecd7474\" to \"outbox_messages_status_occurred_at_idx_41c87a5e\"",
+        "sql": "ALTER INDEX \"public\".\"outbox_messages_status_occurredAt_idx_5ecd7474\" RENAME TO \"outbox_messages_status_occurred_at_idx_41c87a5e\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"outbox_messages_status_occurred_at_idx_41c87a5e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_status_occurred_at_idx_41c87a5e\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"outbox_messages_status_occurred_at_idx_41c87a5e\""
+        }
+      },
+      {
+        "description": "verify index \"outbox_messages_status_occurredAt_idx_5ecd7474\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"outbox_messages_status_occurredAt_idx_5ecd7474\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"outbox_messages_status_occurredAt_idx_5ecd7474\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.outbox_messages.publishedAt",
+    "label": "Rename column \"outbox_messages\".\"publishedAt\" to \"pusblished_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "pusblished_at",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"publishedAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "publishedAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"publishedAt\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "ensure column \"pusblished_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "pusblished_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"pusblished_at\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"publishedAt\" to \"pusblished_at\"",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" RENAME COLUMN \"publishedAt\" TO \"pusblished_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"pusblished_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "pusblished_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"pusblished_at\" on \"outbox_messages\""
+        }
+      },
+      {
+        "description": "verify column \"publishedAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "publishedAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"publishedAt\" on \"outbox_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.units.createdAt",
+    "label": "Rename column \"units\".\"createdAt\" to \"created_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "created_at",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"createdAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "createdAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"createdAt\" on \"units\""
+        }
+      },
+      {
+        "description": "ensure column \"created_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"created_at\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"createdAt\" to \"created_at\"",
+        "sql": "ALTER TABLE \"public\".\"units\" RENAME COLUMN \"createdAt\" TO \"created_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"created_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"created_at\" on \"units\""
+        }
+      },
+      {
+        "description": "verify column \"createdAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "createdAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"createdAt\" on \"units\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.units.organizationId",
+    "label": "Rename column \"units\".\"organizationId\" to \"organization_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "organization_id",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"organizationId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "organizationId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"organizationId\" on \"units\""
+        }
+      },
+      {
+        "description": "ensure column \"organization_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "organization_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"organization_id\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"organizationId\" to \"organization_id\"",
+        "sql": "ALTER TABLE \"public\".\"units\" RENAME COLUMN \"organizationId\" TO \"organization_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"organization_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "organization_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"organization_id\" on \"units\""
+        }
+      },
+      {
+        "description": "verify column \"organizationId\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "organizationId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"organizationId\" on \"units\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.units.units_organizationId_fkey.rename",
+    "label": "Rename foreign key \"units_organizationId_fkey\" to \"units_organization_id_fkey\" on \"units\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "units_organization_id_fkey",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"units_organizationId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "units_organizationId_fkey",
+          "public",
+          "\"public\".\"units\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"units_organizationId_fkey\" on \"units\""
+        }
+      },
+      {
+        "description": "ensure constraint \"units_organization_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "units_organization_id_fkey",
+          "public",
+          "\"public\".\"units\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"units_organization_id_fkey\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"units_organizationId_fkey\" to \"units_organization_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"units\" RENAME CONSTRAINT \"units_organizationId_fkey\" TO \"units_organization_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"units_organization_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "units_organization_id_fkey",
+          "public",
+          "\"public\".\"units\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"units_organization_id_fkey\" on \"units\""
+        }
+      },
+      {
+        "description": "verify constraint \"units_organizationId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "units_organizationId_fkey",
+          "public",
+          "\"public\".\"units\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"units_organizationId_fkey\" on \"units\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.units.units_organizationId_idx_2e17ef41.rename",
+    "label": "Rename index \"units_organizationId_idx_2e17ef41\" to \"units_organization_id_idx_1a5cd3f5\" on \"units\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "units_organization_id_idx_1a5cd3f5",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"units_organizationId_idx_2e17ef41\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"units_organizationId_idx_2e17ef41\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"units_organizationId_idx_2e17ef41\""
+        }
+      },
+      {
+        "description": "ensure index \"units_organization_id_idx_1a5cd3f5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"units_organization_id_idx_1a5cd3f5\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"units_organization_id_idx_1a5cd3f5\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"units_organizationId_idx_2e17ef41\" to \"units_organization_id_idx_1a5cd3f5\"",
+        "sql": "ALTER INDEX \"public\".\"units_organizationId_idx_2e17ef41\" RENAME TO \"units_organization_id_idx_1a5cd3f5\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"units_organization_id_idx_1a5cd3f5\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"units_organization_id_idx_1a5cd3f5\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"units_organization_id_idx_1a5cd3f5\""
+        }
+      },
+      {
+        "description": "verify index \"units_organizationId_idx_2e17ef41\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"units_organizationId_idx_2e17ef41\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"units_organizationId_idx_2e17ef41\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.units.updatedAt",
+    "label": "Rename column \"units\".\"updatedAt\" to \"updated_at\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_at",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updatedAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updatedAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updatedAt\" on \"units\""
+        }
+      },
+      {
+        "description": "ensure column \"updated_at\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"updated_at\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"updatedAt\" to \"updated_at\"",
+        "sql": "ALTER TABLE \"public\".\"units\" RENAME COLUMN \"updatedAt\" TO \"updated_at\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_at\" on \"units\""
+        }
+      },
+      {
+        "description": "verify column \"updatedAt\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updatedAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"updatedAt\" on \"units\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "alterType.organizations.created_at",
+    "label": "Alter type of \"organizations\".\"created_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "created_at",
+        "table": "organizations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"created_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"created_at\" on \"organizations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"created_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"organizations\" ALTER COLUMN \"created_at\" TYPE timestamptz(6) USING \"created_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"created_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "created_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.organizations.updated_at",
+    "label": "Alter type of \"organizations\".\"updated_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_at",
+        "table": "organizations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updated_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_at\" on \"organizations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"updated_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"organizations\" ALTER COLUMN \"updated_at\" TYPE timestamptz(6) USING \"updated_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "organizations",
+          "updated_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.outbox_messages.occurred_at",
+    "label": "Alter type of \"outbox_messages\".\"occurred_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "occurred_at",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"occurred_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurred_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"occurred_at\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"occurred_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" ALTER COLUMN \"occurred_at\" TYPE timestamptz(6) USING \"occurred_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"occurred_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "occurred_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.outbox_messages.pusblished_at",
+    "label": "Alter type of \"outbox_messages\".\"pusblished_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "pusblished_at",
+        "table": "outbox_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"pusblished_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "pusblished_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"pusblished_at\" on \"outbox_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"pusblished_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"outbox_messages\" ALTER COLUMN \"pusblished_at\" TYPE timestamptz(6) USING \"pusblished_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"pusblished_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "outbox_messages",
+          "pusblished_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.units.created_at",
+    "label": "Alter type of \"units\".\"created_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "created_at",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"created_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "created_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"created_at\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"created_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"units\" ALTER COLUMN \"created_at\" TYPE timestamptz(6) USING \"created_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"created_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "created_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.units.updated_at",
+    "label": "Alter type of \"units\".\"updated_at\" to timestamptz(6)",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_at",
+        "table": "units"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updated_at\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updated_at"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_at\" on \"units\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"updated_at\" to timestamptz(6)",
+        "sql": "ALTER TABLE \"public\".\"units\" ALTER COLUMN \"updated_at\" TYPE timestamptz(6) USING \"updated_at\"::timestamptz(6)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_at\" has type \"timestamp(6) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "units",
+          "updated_at",
+          "timestamp(6) with time zone"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

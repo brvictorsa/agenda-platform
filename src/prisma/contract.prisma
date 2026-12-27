@@ -13,10 +13,10 @@ enum OutboxStatus {
 }
 
 model Organization {
-  id        Uuid     @id @onCreate(uuid())
+  id        Uuid     @id @onCreate(uuid(7))
   name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
+  createdAt TimestamptzJsDate(6) @default(now()) @map("created_at")
+  updatedAt TimestamptzJsDate(6) @default(now()) @map("updated_at")
 
   units Unit[]
 
@@ -24,12 +24,12 @@ model Organization {
 }
 
 model Unit {
-  id             Uuid     @id @onCreate(uuid())
-  organizationId Uuid
+  id             Uuid     @id @onCreate(uuid(7))
+  organizationId Uuid     @map("organization_id")
   name           String
   timezone       String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @default(now())
+  createdAt      TimestamptzJsDate(6) @default(now()) @map("created_at")
+  updatedAt      TimestamptzJsDate(6) @default(now()) @map("updated_at")
 
   organization Organization @relation(fields: [organizationId], references: [id])
 
@@ -38,17 +38,17 @@ model Unit {
 }
 
 model OutboxMessage {
-  id            Uuid         @id @onCreate(uuid())
-  aggregateType String
-  aggregateId   Uuid
-  eventType     String
-  eventVersion  Int          @default(1)
+  id            Uuid         @id @onCreate(uuid(7))
+  aggregateType String                    @map("aggregate_type") 
+  aggregateId   Uuid                      @map("aggregate_id")
+  eventType     String                    @map("event_type")
+  eventVersion  Int          @default(1)  @map("event_version")
   payload       Json
-  status        OutboxStatus @default(PENDING)
-  occurredAt    DateTime     @default(now())
-  publishedAt   DateTime?
-  attempts      Int          @default(0)
-  lastError     String?
+  status        OutboxStatus             @default(PENDING)
+  occurredAt    TimestamptzJsDate(6)     @default(now())    @map("occurred_at")
+  publishedAt   TimestamptzJsDate(6)?                       @map("pusblished_at")            
+  attempts      Int                      @default(0)
+  lastError     String?                                     @map("last_error")  
 
   @@index([status, occurredAt])
   @@index([aggregateType, aggregateId])
