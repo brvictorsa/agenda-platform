@@ -1,0 +1,41 @@
+{
+  "name": "agenda-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.11.0" },
+  "scripts": {
+    "dev": "tsx watch src/main/server.ts",
+    "build": "tsup src/main/server.ts --format esm --platform node --out-dir dist",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prisma:emit": "prisma contract emit",
+    "prisma:migrate:plan": "prisma migration plan",
+    "prisma:migrate": "prisma db migrate",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.6.2",
+    "pg": "^8.16.3",
+    "temporal-polyfill": "^1.0.8",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.5",
+    "prisma": "^8.0.1",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}

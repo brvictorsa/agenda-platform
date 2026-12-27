@@ -1,0 +1,56 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum OutboxStatus {
+  @@type("pg/text@1")
+  PENDING   = "PENDING"
+  PUBLISHED = "PUBLISHED"
+  FAILED    = "FAILED"
+}
+
+model Organization {
+  id        Uuid     @id @onCreate(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  units Unit[]
+
+  @@map("organizations")
+}
+
+model Unit {
+  id             Uuid     @id @onCreate(uuid())
+  organizationId Uuid
+  name           String
+  timezone       String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId])
+  @@map("units")
+}
+
+model OutboxMessage {
+  id            Uuid         @id @onCreate(uuid())
+  aggregateType String
+  aggregateId   Uuid
+  eventType     String
+  eventVersion  Int          @default(1)
+  payload       Json
+  status        OutboxStatus @default(PENDING)
+  occurredAt    DateTime     @default(now())
+  publishedAt   DateTime?
+  attempts      Int          @default(0)
+  lastError     String?
+
+  @@index([status, occurredAt])
+  @@index([aggregateType, aggregateId])
+  @@map("outbox_messages")
+}
