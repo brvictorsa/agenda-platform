@@ -6,7 +6,7 @@ export class OrganizationName {
 
     static create(value: string): OrganizationName {
         const normalized = value?.trim();
-        const isInvalid = normalized.length < 2 && normalized.length > 120;
+        const isInvalid = normalized.length < 2 || normalized.length > 120;
 
         if(isInvalid){
             throw new DomainError(
@@ -15,7 +15,7 @@ export class OrganizationName {
             );
         }
 
-        return new OrganizationName(value);
+        return new OrganizationName(normalized);
     }
 
     public equals(other: OrganizationName): boolean {
