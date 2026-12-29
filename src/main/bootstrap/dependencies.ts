@@ -5,6 +5,6 @@ export function buildDependencies() {
     const organizationRepository = new PrismaOrganizationRepository();
 
     return {
-        createOrganizationUseCase: new CreateOrganizationUseCase(organizationRepository),
+        createOrganization: new CreateOrganizationUseCase(organizationRepository),
     }
 }
