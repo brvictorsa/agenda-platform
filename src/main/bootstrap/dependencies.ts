@@ -2,5 +2,9 @@ import { CreateOrganizationUseCase } from "../../modules/organization/applicatio
 import { PrismaOrganizationRepository } from "../../modules/organization/infrastructure/persistence/prisma-organization.repository.js";
 
 export function buildDependencies() {
-    
+    const organizationRepository = new PrismaOrganizationRepository();
+
+    return {
+        createOrganizationUseCase: new CreateOrganizationUseCase(organizationRepository),
+    }
 }
