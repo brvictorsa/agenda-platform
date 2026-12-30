@@ -8,6 +8,8 @@ import { UnitName } from "./value-objects/unit-name.js";
 import { Timezone } from "./value-objects/timezone.js";
 import { Unit } from "./entities/unit.js";
 
+import { isUuid } from "../../../shared/helpers/uuid-helper.js";
+
 export interface CreateOrganizationProps {
     id: string;
     name: string;
@@ -31,7 +33,7 @@ export class Organization extends AggregateRoot {
     }
 
     static create(props: CreateOrganizationProps): Organization {
-        if(!Organization.isUuid(props.id) || !Organization.isUuid(props.firstUnit.id)){
+        if(!isUuid(props.id) || !isUuid(props.firstUnit.id)){
             throw new DomainError(
                 "Identifiers must be valid UUID's",
                 "UUID_INVALID"
@@ -71,10 +73,5 @@ export class Organization extends AggregateRoot {
         }
 
         this.units.push(unit);
-    }
-
-    // This regular expression works for uuid in general (v1, v4, v6, v7), but not constrains only to uuid v7 that will be used.
-    static isUuid(value: string): boolean {
-        return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);    
-    } 
+    }     
 }
