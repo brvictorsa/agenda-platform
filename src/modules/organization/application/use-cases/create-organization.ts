@@ -2,7 +2,7 @@ import { randomUUIDv7 } from "node:crypto";
 import { Organization } from "../../domain/organization.js";
 import type { OrganizationRepository } from "../contracts/organization-repository.js";
 
-export interface CreateOrganizationUseCaseInput {
+export interface CreateOrganizationInput {
     name: string;
 
     firstUnit: {
@@ -11,7 +11,7 @@ export interface CreateOrganizationUseCaseInput {
     }
 }
 
-export interface CreateOrganizationUseCaseOutput {
+export interface CreateOrganizationOutput {
     id: string;
     name: string;
 
@@ -24,10 +24,10 @@ export interface CreateOrganizationUseCaseOutput {
     createdAt: string;
 }
 
-export class CreateOrganizationUseCase {
+export class CreateOrganization {
     constructor(private readonly repository: OrganizationRepository) {}
 
-    async execute(input: CreateOrganizationUseCaseInput): Promise<CreateOrganizationUseCaseOutput> {
+    async execute(input: CreateOrganizationInput): Promise<CreateOrganizationOutput> {
         const organization = Organization.create({
             id: randomUUIDv7(),
             name: input.name,
