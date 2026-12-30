@@ -7,10 +7,15 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
+      # Variáveis para o script de inicialização do banco de testes:
+      DB_USER_TEST: ${DB_USER_TEST}
+      DB_PASSWORD_TEST: ${DB_PASSWORD_TEST}
+      DB_TEST_NAME: ${DB_TEST_NAME}
     ports:
       - "5433:5432"
     volumes:
       - agenda_pgdata:/var/lib/postgresql
+      - ./docker/init-test-db.sh:/docker-entrypoint-initdb.d/init-test-db.sh
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
