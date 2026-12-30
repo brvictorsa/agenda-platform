@@ -2,8 +2,9 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 
 import { DomainError } from "../../../../shared/domain/domain-error.js";
-import type { Organization } from "../../domain/organization.js";
-import type { CreateOrganizationUseCase } from "../../application/use-cases/create-organization.js";
+import type { 
+    CreateOrganization as CreateOrganizationUseCase 
+} from "../../application/use-cases/create-organization.js";
 
 // schema for request input validation
 const createOrganizationSchema = z.object({
@@ -17,7 +18,7 @@ const createOrganizationSchema = z.object({
 
 export async function registerOrganizationRoutes(
     app: FastifyInstance,
-    createOrganization: CreateOrganizationUseCase
+    useCase: CreateOrganizationUseCase
 ): Promise<void> {
     
     app.post("/organizations", async(req, reply) => {
@@ -33,7 +34,7 @@ export async function registerOrganizationRoutes(
         }
 
         try {
-            const result = await createOrganization.execute(parsed.data);
+            const result = await useCase.execute(parsed.data);
 
             return reply.status(201).send(result);
         }
