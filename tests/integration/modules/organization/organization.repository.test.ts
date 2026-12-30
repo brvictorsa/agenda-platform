@@ -3,7 +3,6 @@ import { randomUUIDv7 } from "node:crypto";
 import { db } from "../../../../src/prisma/db.js";
 import { Organization } from "../../../../src/modules/organization/domain/organization.js";
 
-import { all } from "@prisma/orm-family-sql/orm-client";
 import {
   PrismaOrganizationRepository
 } from "../../../../src/modules/organization/infrastructure/persistence/prisma-organization.repository.js";
