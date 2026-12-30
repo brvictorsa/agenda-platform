@@ -14,8 +14,10 @@
     "prisma:emit": "prisma contract emit",
     "prisma:migrate:plan": "prisma migration plan",
     "prisma:migrate": "prisma db migrate",
+    "prisma:migrate:both": "npx prisma db migrate && npx prisma db migrate --config ./prisma.test.config.ts --no-advance-ref",
     "db:up": "docker compose up -d postgres",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:down:volume": "docker compose down -v"
   },
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.1",
