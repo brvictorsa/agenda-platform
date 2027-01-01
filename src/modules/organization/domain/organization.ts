@@ -46,7 +46,7 @@ export class Organization extends AggregateRoot {
             [],
             props.createdAt ?? new Date()
         );
-        // For crating an organization, a first unit must be added by definition
+        // For creating an organization, a first unit must be added by definition
         organization.addUnit(
             Unit.create({
                 id: props.firstUnit.id,
