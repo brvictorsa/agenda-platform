@@ -110,7 +110,10 @@ export class Service {
 
     private ensureNotArchived(): void {
         if (this.state.status === ServiceStatus.ARCHIVED) {
-            throw new Error("Archived services cannot be modified.");
+            throw new CatalogDomainError(
+                "Archived services cannot be modified",
+                "SERVICE_ARCHIVED"
+            );
         }
     }
 
