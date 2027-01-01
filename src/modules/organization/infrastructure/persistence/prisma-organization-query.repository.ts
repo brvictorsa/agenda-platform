@@ -13,7 +13,12 @@ export class PrismaOrganizationQueryRepository implements OrganizationQueryRepos
     
     async findById(organizationId: string): Promise<OrganizationReadModel | null> {
         const organization = await db.orm.public.Organization
-            .include("units")
+            .include("units", (units) => 
+                units.orderBy([
+                    (unit) => unit.createdAt.asc(),
+                    (unit) => unit.id.asc(),
+                ])
+            )
             .where({ id: organizationId })
             .first();
 
@@ -30,7 +35,12 @@ export class PrismaOrganizationQueryRepository implements OrganizationQueryRepos
 
     async listUnits(query: ListUnitsQuery): Promise<PaginatedResult<UnitReadModel> | null> {
         const organization = await db.orm.public.Organization
-            .include("units")
+            .include("units", (units) => 
+                units.orderBy([
+                    (unit) => unit.createdAt.asc(),
+                    (unit) => unit.id.asc(),
+                ])
+            )
             .where({ id: query.organizationId })
             .first();
 
