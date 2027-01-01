@@ -6,7 +6,7 @@ export class UnitName {
 
     static create(value: string): UnitName {
         const normalized = value?.trim();
-        const isInvalid  = value.length < 2 || value.length > 120;
+        const isInvalid  = normalized.length < 2 || normalized.length > 120;
 
         if(isInvalid){
             throw new DomainError(
