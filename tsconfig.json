@@ -10,7 +10,7 @@
     "resolveJsonModule": true,
     "types": ["node", "vitest/globals"],
     "paths": {
-      "@modules/*": ["./src/modules/*"],
+      "@organization/*": ["./src/modules/organization/*"],
       "@shared/*": ["./src/shared/*"],
       "@tests/*": ["./src/tests/*"],
     }
