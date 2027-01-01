@@ -11,6 +11,7 @@
     "types": ["node", "vitest/globals"],
     "paths": {
       "@organization/*": ["./src/modules/organization/*"],
+      "@catalog/*": ["./src/modules/catalog/*"],
       "@shared/*": ["./src/shared/*"],
       "@tests/*": ["./src/tests/*"],
     }
