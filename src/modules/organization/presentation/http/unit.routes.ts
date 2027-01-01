@@ -18,12 +18,13 @@ const bodySchema = z.object({
 export async function registerUnitRoutes(
     app: FastifyInstance,
     useCase: CreateUnitUseCase,
+    apiPrefix: string = "/api"
 ) {
   
     app.post<{
         Params: { organizationId: string };
         Body:   { name: string; timezone: string };
-    }>("/organizations/:organizationId/units", async (request, reply) => {
+    }>(`${apiPrefix}/organizations/:organizationId/units`, async (request, reply) => {
         
         const params = paramsSchema.safeParse(request.params);
         const body = bodySchema.safeParse(request.body);

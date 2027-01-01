@@ -18,10 +18,11 @@ const createOrganizationSchema = z.object({
 
 export async function registerOrganizationRoutes(
     app: FastifyInstance,
-    useCase: CreateOrganizationUseCase
+    useCase: CreateOrganizationUseCase,
+    apiPrefix: string = "/api"
 ): Promise<void> {
     
-    app.post("/organizations", async(req, reply) => {
+    app.post(`${apiPrefix}/organizations`, async(req, reply) => {
         const parsed = createOrganizationSchema.safeParse(req.body);
 
         if(!parsed.success){

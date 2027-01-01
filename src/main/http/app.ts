@@ -9,19 +9,17 @@ export async function buildApp() {
   const app = Fastify({
     logger: true
   });
-
-  const dependencies = buildDependencies();
-
-  await registerHealthRoutes(app);
   
+  const dependencies = buildDependencies();
+  
+  await registerHealthRoutes(app);  
   await registerOrganizationRoutes(app, dependencies.createOrganization);
   
   const queryRoutesDependencies = { 
     "getOrganization": dependencies.getOrganization,
     "listUnits": dependencies.listUnits 
   };
-  await registerOrganizationQueryRoutes(app, queryRoutesDependencies);
-  
+  await registerOrganizationQueryRoutes(app, queryRoutesDependencies);  
   await registerUnitRoutes(app, dependencies.createUnit);
   
   return app;

@@ -22,11 +22,12 @@ interface QueryRoutesDependencies {
 
 export async function registerOrganizationQueryRoutes(
     app: FastifyInstance,
-    dependencies: QueryRoutesDependencies
+    dependencies: QueryRoutesDependencies,
+    apiPrefix: string = "/api"
 ) {
 
     app.get<{ Params: { organizationId: string } }>(
-        "/organizations/:organizationId",
+        `${apiPrefix}/organizations/:organizationId`,
         async (request, reply) => { 
 
             const params = paramsSchema.safeParse(request.params);
@@ -73,7 +74,7 @@ export async function registerOrganizationQueryRoutes(
         Params: { organizationId: string };
         Querystring: { page?: string; pageSize?: string };
     }>(
-        "/organizations/:organizationId/units",
+        `${apiPrefix}/organizations/:organizationId/units`,
         async (request, reply) => {
 
             const params = paramsSchema.safeParse(request.params);
