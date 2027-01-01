@@ -1,11 +1,11 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { randomUUIDv7 } from "node:crypto";
 import { db } from "../../../../src/prisma/db.js";
-import { Organization } from "../../../../src/modules/organization/domain/organization.js";
+import { Organization } from "@organization/domain/organization.js";
 
 import {
   PrismaOrganizationRepository
-} from "../../../../src/modules/organization/infrastructure/persistence/prisma-organization.repository.js";
+} from "@organization/infrastructure/persistence/prisma-organization.repository.js";
 
 describe("PrismaOrganizationRepository", () => {
   const repository = new PrismaOrganizationRepository();

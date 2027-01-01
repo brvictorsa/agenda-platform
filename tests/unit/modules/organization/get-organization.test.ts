@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { GetOrganization } from "../../../../src/modules/organization/application/use-cases/get-organization.js";
+import { GetOrganization } from "@organization/application/use-cases/get-organization.js";
 
 const organizationId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 

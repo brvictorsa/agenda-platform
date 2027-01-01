@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ListUnits } from "../../../../src/modules/organization/application/use-cases/list-units.js";
+import { ListUnits } from "@organization/application/use-cases/list-units.js";
 
 const organizationId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 

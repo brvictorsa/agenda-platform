@@ -1,10 +1,9 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { randomUUIDv7 } from "node:crypto";
 import { db } from "../../../../src/prisma/db.js";
-import { Organization } from "../../../../src/modules/organization/domain/organization.js";
-import { Unit } from "../../../../src/modules/organization/domain/entities/unit.js";
-import { PrismaOrganizationRepository } from "../../../../src/modules/organization/infrastructure/persistence/prisma-organization.repository.js";
-import { CreateUnit } from "../../../../src/modules/organization/application/use-cases/create-unit.js";
+import { Organization } from "@organization/domain/organization.js";
+import { PrismaOrganizationRepository } from "@organization/infrastructure/persistence/prisma-organization.repository.js";
+import { CreateUnit } from "@organization/application/use-cases/create-unit.js";
 
 const repository = new PrismaOrganizationRepository();
 

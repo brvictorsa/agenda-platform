@@ -2,12 +2,12 @@ import { afterAll, describe, expect, it } from "vitest";
 import { randomUUIDv7 } from "node:crypto";
 
 import { db } from "../../../../src/prisma/db.js";
-import { Organization } from  "../../../../src/modules/organization/domain/organization.js";
-import { PrismaOrganizationRepository } from  "../../../../src/modules/organization/infrastructure/persistence/prisma-organization.repository.js";
-import { PrismaOrganizationQueryRepository } from  "../../../../src/modules/organization/infrastructure/persistence/prisma-organization-query.repository.js";
-import { GetOrganization } from "../../../../src/modules/organization/application/use-cases/get-organization.js";
+import { Organization } from  "@organization/domain/organization.js";
+import { PrismaOrganizationRepository } from  "@organization/infrastructure/persistence/prisma-organization.repository.js";
+import { PrismaOrganizationQueryRepository } from  "@organization/infrastructure/persistence/prisma-organization-query.repository.js";
+import { GetOrganization } from "@organization/application/use-cases/get-organization.js";
 
-import { ListUnits } from "../../../../src/modules/organization/application/use-cases/list-units.js";
+import { ListUnits } from "@organization/application/use-cases/list-units.js";
 
 const writeRepository = new PrismaOrganizationRepository();
 const queryRepository = new PrismaOrganizationQueryRepository();

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { CreateUnit } from "../../../../src/modules/organization/application/use-cases/create-unit.js";
-import { OrganizationNotFoundError } from "../../../../src/modules/organization/application/errors/organization-not-found.js"; 
+import { CreateUnit } from "@organization/application/use-cases/create-unit.js";
+import { OrganizationNotFoundError } from "@organization/application/errors/organization-not-found.js"; 
 
 const organizationId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 

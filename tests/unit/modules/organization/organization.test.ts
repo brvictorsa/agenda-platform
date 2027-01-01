@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Organization } from "../../../../src/modules/organization/domain/organization.js";
+import { Organization } from "@organization/domain/organization.js";
 
 const validOrganization = {
     id: "01a2c258-cd0d-7b36-93cc-6b429bf6c540",
