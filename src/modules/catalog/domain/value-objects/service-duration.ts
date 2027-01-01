@@ -1,4 +1,4 @@
-import { DomainError } from "@shared/domain/domain-error.js";
+import { CatalogDomainError } from "@catalog/domain/errors/catalog-domain.error.js";
 
 export class ServiceDuration {
     private constructor(public readonly value: number) {}
@@ -7,9 +7,9 @@ export class ServiceDuration {
         const isInvalid = !Number.isSafeInteger(value) || value <= 0 || value > 1440;
 
         if(isInvalid){
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service duration must be an integer between 1 and 1440 minutes",
-                "SERVICE_NAME_INVALID"
+                "INVALID_SERVICE_DURATION"
             );
         }
 

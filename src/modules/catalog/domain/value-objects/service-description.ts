@@ -1,4 +1,4 @@
-import { DomainError } from "@shared/domain/domain-error.js";
+import { CatalogDomainError } from "@catalog/domain/errors/catalog-domain.error.js";
 
 export class ServiceDescription {
     private constructor(public readonly value: string | null) {}
@@ -8,9 +8,9 @@ export class ServiceDescription {
         const isInvalid = normalized && normalized.length > 1000;
 
         if(isInvalid){
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service description cannot exceed 1000 characters",
-                "SERVICE_DESCRIPTION_INVALID"
+                "INVALID_SERVICE_DESCRIPTION"
             );
         }
 

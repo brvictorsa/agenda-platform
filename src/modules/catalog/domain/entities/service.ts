@@ -3,8 +3,8 @@
 import { ServiceName } from "@catalog/domain/value-objects/service-name.js";
 import { ServiceDescription } from "@catalog/domain/value-objects/service-description.js";
 import { ServiceStatus } from "@catalog/domain/value-objects/service-status.js";
+import { CatalogDomainError } from "@catalog/domain/errors/catalog-domain.error.js";
 import { isUuid } from "@shared/helpers/uuid-helper.js";
-import { DomainError } from "@shared/domain/domain-error.js";
 
 interface CreateServiceInput {
     id: string;
@@ -30,13 +30,13 @@ export class Service {
     static create(input: CreateServiceInput): Service {
 
         if(!isUuid(input.id)) {
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service id must be valid UUID",
                 "UUID_INVALID"
             );
         }
         if(!isUuid(input.organizationId)) {
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service organization id must be valid UUID",
                 "UUID_INVALID"
             );
@@ -121,7 +121,7 @@ export class Service {
 
 function validateDate(value: Date): void {
   if (Number.isNaN(value.getTime())) {
-    throw new DomainError(
+    throw new CatalogDomainError(
         "Service createdAt date.",
         "INVALID_DATE"
     );

@@ -1,4 +1,4 @@
-import { DomainError } from "@shared/domain/domain-error.js";
+import { CatalogDomainError } from "@catalog/domain/errors/catalog-domain.error.js";
 
 export class ServiceName {
     private constructor(public readonly value: string) {}
@@ -8,9 +8,9 @@ export class ServiceName {
         const isInvalid = normalized.length < 2 || normalized.length > 120;
 
         if(isInvalid){
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service name must contain between 2 and 120 characters",
-                "SERVICE_NAME_INVALID"
+                "INVALID_SERVICE_NAME"
             );
         }
 

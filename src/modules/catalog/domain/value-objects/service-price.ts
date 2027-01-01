@@ -1,4 +1,4 @@
-import { DomainError } from "@shared/domain/domain-error.js";
+import { CatalogDomainError } from "@catalog/domain/errors/catalog-domain.error.js";
 
 export class ServicePrice {
     private constructor(public readonly value: string) {}
@@ -10,9 +10,9 @@ export class ServicePrice {
         const isInvalid = nonNegativeDecimalNumber.test(normalized);
 
         if(isInvalid){
-            throw new DomainError(
+            throw new CatalogDomainError(
                 "Service price must be a non-negative decimal with up to 2 decimal places",
-                "SERVICE_PRICE_INVALID"
+                "INVALID_SERVICE_PRICE"
             );
         }
 
