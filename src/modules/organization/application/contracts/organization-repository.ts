@@ -1,5 +1,5 @@
-import type { Unit } from "../../domain/entities/unit.js";
-import type { Organization } from "../../domain/organization.js";
+import type { Unit } from "@organization/domain/entities/unit.js";
+import type { Organization } from "@organization/domain/organization.js";
 
 export interface OrganizationRepository {
     create(organization: Organization): Promise<void>; 

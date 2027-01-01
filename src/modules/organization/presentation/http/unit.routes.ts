@@ -1,10 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 
-import { DomainError } from "../../../../shared/domain/domain-error.js";
-import { OrganizationNotFoundError } from "../../application/errors/organization-not-found.js";
+import { DomainError } from "@shared/domain/domain-error.js";
+import { OrganizationNotFoundError } from "@organization/application/errors/organization-not-found.js";
 
-import { CreateUnit as CreateUnitUseCase } from "../../application/use-cases/create-unit.js";
+import { CreateUnit as CreateUnitUseCase } from "@organization/application/use-cases/create-unit.js";
 
 const paramsSchema = z.object({
     organizationId: z.uuidv7(),

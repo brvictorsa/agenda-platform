@@ -1,10 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 
-import { DomainError } from "../../../../shared/domain/domain-error.js";
+import { DomainError } from "@shared/domain/domain-error.js";
 
-import { GetOrganization as GetOrganizationUseCase } from "../../application/use-cases/get-organization.js";
-import { ListUnits as ListUnitsUseCase } from "../../application/use-cases/list-units.js";
+import { GetOrganization as GetOrganizationUseCase } from "@organization/application/use-cases/get-organization.js";
+import { ListUnits as ListUnitsUseCase } from "@organization/application/use-cases/list-units.js";
 
 const paramsSchema = z.object({
     organizationId: z.uuidv7(),

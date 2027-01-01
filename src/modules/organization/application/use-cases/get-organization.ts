@@ -1,7 +1,7 @@
-import { DomainError } from "../../../../shared/domain/domain-error.js";
-import { isUuid } from "../../../../shared/helpers/uuid-helper.js";
-import { OrganizationReadModel } from './../contracts/organization-read-models.js';
-import { OrganizationQueryRepository } from "../contracts/organization-query-repository.js";
+import { DomainError } from "@shared/domain/domain-error.js";
+import { isUuid } from "@shared/helpers/uuid-helper.js";
+import { OrganizationReadModel } from "@organization/application/contracts/organization-read-models.js";
+import { OrganizationQueryRepository } from "@organization/application/contracts/organization-query-repository.js";
 
 export interface GetOrganizationInput {
     organizationId: string;

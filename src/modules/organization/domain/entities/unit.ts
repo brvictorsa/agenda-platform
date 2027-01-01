@@ -1,6 +1,6 @@
-import { Entity } from "../../../../shared/domain/entity.js";
-import { UnitName } from "../value-objects/unit-name.js";
-import { Timezone } from "../value-objects/timezone.js";
+import { Entity } from "@shared/domain/entity.js";
+import { UnitName } from "@organization/domain/value-objects/unit-name.js";
+import { Timezone } from "@organization/domain/value-objects/timezone.js";
 
 export interface UnitProps {
     id: string;

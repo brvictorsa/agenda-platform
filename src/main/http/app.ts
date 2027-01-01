@@ -1,8 +1,8 @@
 import Fastify from "fastify";
 import { registerHealthRoutes } from "./routes/health.routes.js";
-import { registerOrganizationRoutes } from "../../modules/organization/presentation/http/organization.routes.js";
-import { registerOrganizationQueryRoutes } from "../../modules/organization/presentation/http/organization-query.routes.js";
-import { registerUnitRoutes } from "../../modules/organization/presentation/http/unit.routes.js";
+import { registerOrganizationRoutes } from "@organization/presentation/http/organization.routes.js";
+import { registerOrganizationQueryRoutes } from "@organization/presentation/http/organization-query.routes.js";
+import { registerUnitRoutes } from "@organization/presentation/http/unit.routes.js";
 import { buildDependencies } from "../bootstrap/dependencies.js";
 
 export async function buildApp() {

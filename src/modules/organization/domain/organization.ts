@@ -1,14 +1,14 @@
 // Aggregate root: Organization
 
-import { AggregateRoot } from "../../../shared/domain/aggregate-root.js";
-import { DomainError } from "../../../shared/domain/domain-error.js";
+import { AggregateRoot } from "@shared/domain/aggregate-root.js";
+import { DomainError } from "@shared/domain/domain-error.js";
 
-import { OrganizationName } from "./value-objects/organization-name.js";
-import { UnitName } from "./value-objects/unit-name.js";
-import { Timezone } from "./value-objects/timezone.js";
-import { Unit } from "./entities/unit.js";
+import { OrganizationName } from "@organization/domain/value-objects/organization-name.js";
+import { UnitName } from "@organization/domain/value-objects/unit-name.js";
+import { Timezone } from "@organization/domain/value-objects/timezone.js";
+import { Unit } from "@organization/domain/entities/unit.js";
 
-import { isUuid } from "../../../shared/helpers/uuid-helper.js";
+import { isUuid } from "@shared/helpers/uuid-helper.js";
 
 export interface CreateOrganizationProps {
     id: string;

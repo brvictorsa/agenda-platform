@@ -3,7 +3,7 @@ import type {
     ListUnitsQuery,
     PaginatedResult,
     UnitReadModel, 
-} from "./organization-read-models.js";
+} from "@organization/application/contracts/organization-read-models.js";
 
 export interface OrganizationQueryRepository {
     

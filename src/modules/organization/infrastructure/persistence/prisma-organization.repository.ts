@@ -1,9 +1,9 @@
-import type { OrganizationRepository } from "../../application/contracts/organization-repository.js";
-import type { Organization } from "../../domain/organization.js";
-import type { Unit } from "../../domain/entities/unit.js";
+import type { OrganizationRepository } from "@organization/application/contracts/organization-repository.js";
+import type { Organization } from "@organization/domain/organization.js";
+import type { Unit } from "@organization/domain/entities/unit.js";
 import { db } from "../../../../prisma/db.js";
 
-import { OrganizationNotFoundError } from "../../application/errors/organization-not-found.js";
+import { OrganizationNotFoundError } from "@organization/application/errors/organization-not-found.js";
 
 export class PrismaOrganizationRepository implements OrganizationRepository {
     

@@ -1,10 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 
-import { DomainError } from "../../../../shared/domain/domain-error.js";
+import { DomainError } from "@shared/domain/domain-error.js";
 import type { 
     CreateOrganization as CreateOrganizationUseCase 
-} from "../../application/use-cases/create-organization.js";
+} from "@organization/application/use-cases/create-organization.js";
 
 // schema for request input validation
 const createOrganizationSchema = z.object({

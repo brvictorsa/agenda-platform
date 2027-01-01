@@ -1,13 +1,13 @@
 import { randomUUIDv7 } from "node:crypto";
-import { isUuid } from "../../../../shared/helpers/uuid-helper.js";
+import { isUuid } from "@shared/helpers/uuid-helper.js";
 
-import type { OrganizationRepository } from "../contracts/organization-repository.js";
+import type { OrganizationRepository } from "@organization/application/contracts/organization-repository.js";
 
-import { Timezone } from "../../domain/value-objects/timezone.js";
-import { UnitName } from "../../domain/value-objects/unit-name.js";
-import { Unit } from "../../domain/entities/unit.js";
+import { Timezone } from "@organization/domain/value-objects/timezone.js";
+import { UnitName } from "@organization/domain/value-objects/unit-name.js";
+import { Unit } from "@organization/domain/entities/unit.js";
 
-import { DomainError } from "../../../../shared/domain/domain-error.js";
+import { DomainError } from "@shared/domain/domain-error.js";
 
 export interface CreateUnitInput {
     organizationId: string;

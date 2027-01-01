@@ -1,11 +1,11 @@
-import type { OrganizationQueryRepository } from "../../application/contracts/organization-query-repository.js";
+import type { OrganizationQueryRepository } from "@organization/application/contracts/organization-query-repository.js";
 
 import type { 
     OrganizationReadModel,
     ListUnitsQuery,
     PaginatedResult,
     UnitReadModel, 
-} from "../../application/contracts/organization-read-models.js";
+} from "@organization/application/contracts/organization-read-models.js";
 
 import { db } from "../../../../prisma/db.js";
 

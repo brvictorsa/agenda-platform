@@ -1,6 +1,6 @@
 import { randomUUIDv7 } from "node:crypto";
-import { Organization } from "../../domain/organization.js";
-import type { OrganizationRepository } from "../contracts/organization-repository.js";
+import { Organization } from "@organization/domain/organization.js";
+import type { OrganizationRepository } from "@organization/application/contracts/organization-repository.js";
 
 export interface CreateOrganizationInput {
     name: string;
