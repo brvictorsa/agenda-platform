@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.11.0" },
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "scripts": {
     "dev": "tsx watch src/main/server.ts",
     "build": "tsup src/main/server.ts --format esm --platform node --out-dir dist",
@@ -20,9 +22,9 @@
     "db:down:volume": "docker compose down -v"
   },
   "dependencies": {
-    "@prisma/orm-postgres": "^8.0.1",
     "@prisma/orm-family-sql": "^8.0.1",
     "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
     "@prisma/orm-target-postgres": "^8.0.1",
     "@prisma/orm-toolchain": "^8.0.1",
     "dotenv": "^16.4.7",
@@ -35,9 +37,11 @@
     "@types/node": "^24.10.1",
     "@types/pg": "^8.15.5",
     "prisma": "^8.0.1",
+    "tsc-alias": "^1.9.13",
     "tsup": "^8.5.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.0.15"
   }
 }
