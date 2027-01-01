@@ -1,5 +1,7 @@
 // Aggregate root: Service
 
+import { AggregateRoot } from "@shared/domain/aggregate-root.js";
+
 import { ServiceName } from "@catalog/domain/value-objects/service-name.js";
 import { ServiceDescription } from "@catalog/domain/value-objects/service-description.js";
 import { ServiceStatus } from "@catalog/domain/value-objects/service-status.js";
@@ -14,30 +16,39 @@ interface CreateServiceInput {
     createdAt?: Date;
 }
 
-interface ServiceState {
-    id: string;
-    organizationId: string;
-    name: ServiceName;
-    description: ServiceDescription;
-    status: ServiceStatus;
-    createdAt: Date;
-    updatedAt: Date;
-}
+export class Service extends AggregateRoot {
+    private _name: ServiceName;
+    private _description: ServiceDescription;
+    private _status: ServiceStatus;
+    private _updatedAt: Date;
 
-export class Service {
-    private constructor(private state: ServiceState) {}
+    private constructor(
+        id: string,
+        public readonly organizationId: string,
+        name: ServiceName,
+        description: ServiceDescription,
+        status: ServiceStatus,
+        public readonly createdAt: Date,
+        updatedAt: Date,
+    ) {
+        super(id);
+        this._name = name;
+        this._description = description;
+        this._status = status;
+        this._updatedAt = updatedAt;
+    }
 
     static create(input: CreateServiceInput): Service {
 
         if(!isUuid(input.id)) {
             throw new CatalogDomainError(
-                "Service id must be valid UUID",
+                "Service id must be a valid UUID",
                 "UUID_INVALID"
             );
         }
         if(!isUuid(input.organizationId)) {
             throw new CatalogDomainError(
-                "Service organization id must be valid UUID",
+                "Service organization id must be a valid UUID",
                 "UUID_INVALID"
             );
         }
@@ -46,70 +57,66 @@ export class Service {
 
         validateDate(createdAt);
 
-        return new Service({
-            id: input.id,
-            organizationId: input.organizationId,
-            name: ServiceName.create(input.name),
-            description: ServiceDescription.create(input.description),
-            status: ServiceStatus.INACTIVE,
-            createdAt: new Date(createdAt),
-            updatedAt: new Date(createdAt),
-        });
-    } 
+        const service = new Service(
+            input.id,
+            input.organizationId,
+            ServiceName.create(input.name),
+            ServiceDescription.create(input.description),
+            ServiceStatus.INACTIVE,
+            new Date(createdAt),
+            new Date(createdAt),
+        );
 
-    get id(): string {
-        return this.state.id;
-    }
-
-    get organizationId(): string {
-        return this.state.organizationId;
+        return service;
     }
 
     get name(): string {
-        return this.state.name.value;
+        return this._name.value;
     }
 
     get description(): string | null {
-        return this.state.description.value;
+        return this._description.value;
     }
 
     get status(): ServiceStatus {
-        return this.state.status;
-    }
-
-    get createdAt(): Date {
-        return new Date(this.state.createdAt);
+        return this._status;
     }
 
     get updatedAt(): Date {
-        return new Date(this.state.updatedAt);
+        return this._updatedAt;
     }
-
+    
     rename(name: string): void {
         this.ensureNotArchived();
-        this.state.name = ServiceName.create(name);
+        this._name = ServiceName.create(name);
         this.touch();
     }
 
     updateDescription(description?: string | null): void {
         this.ensureNotArchived();
-        this.state.description = ServiceDescription.create(description);
+        this._description = ServiceDescription.create(description);
+        this.touch();
+    }
+
+    activate(): void {
+        this.ensureNotArchived();
+        this._status = ServiceStatus.ACTIVE;
         this.touch();
     }
 
     deactivate(): void {
         this.ensureNotArchived();
-        this.state.status = ServiceStatus.INACTIVE;
+        this._status = ServiceStatus.INACTIVE;
         this.touch();
     }
 
     archive(): void {
-        this.state.status = ServiceStatus.ARCHIVED;
+        this._status = ServiceStatus.ARCHIVED;
         this.touch();
     }
 
     private ensureNotArchived(): void {
-        if (this.state.status === ServiceStatus.ARCHIVED) {
+        if (this._status === ServiceStatus.ARCHIVED) {
             throw new CatalogDomainError(
                 "Archived services cannot be modified",
                 "SERVICE_ARCHIVED"
@@ -118,7 +125,7 @@ export class Service {
     }
 
     private touch(): void {
-        this.state.updatedAt = new Date();
+        this._updatedAt = new Date();
     }
 }
 
