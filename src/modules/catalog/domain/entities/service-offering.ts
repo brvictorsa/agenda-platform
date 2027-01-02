@@ -1,5 +1,6 @@
 // Aggregate root: ServiceOffering
 
+import { AggregateRoot } from "@shared/domain/aggregate-root.js";
 import { ServicePrice } from "@catalog/domain/value-objects/service-price.js";
 import { ServiceDuration } from "@catalog/domain/value-objects/service-duration.js";
 import { ServiceOfferingStatus } from "@catalog/domain/value-objects/service-offering-status.js";
@@ -28,8 +29,30 @@ interface ServiceOfferingState {
   updatedAt: Date;
 }
 
-export class ServiceOffering {
-  private constructor(private state: ServiceOfferingState) {}
+export class ServiceOffering extends AggregateRoot {
+
+  private _price: ServicePrice;
+  private _duration: ServiceDuration;
+  private _status: ServiceOfferingStatus;
+  private _updatedAt: Date;
+
+  private constructor(
+    id: string,
+    public readonly organizationId: string,
+    public readonly serviceId: string,
+    public readonly unitId: string,
+    price: ServicePrice,
+    durattion: ServiceDuration,
+    status: ServiceOfferingStatus,
+    public readonly createdAt: Date,
+    updatedAt: Date,
+  ) {
+    super(id);
+    this._price = price;
+    this._duration = durattion;
+    this._status = status;
+    this._updatedAt = updatedAt;
+  }
 
   static create(input: CreateServiceOfferingInput): ServiceOffering {
 
@@ -61,77 +84,57 @@ export class ServiceOffering {
     const createdAt = input.createdAt ?? new Date();
     validateDate(createdAt);
 
-    return new ServiceOffering({
-      id: input.id,
-      organizationId: input.organizationId,
-      serviceId: input.serviceId,
-      unitId: input.unitId,
-      price: ServicePrice.create(input.price),
-      duration: ServiceDuration.create(input.durationMinutes),
-      status: ServiceOfferingStatus.INACTIVE,
-      createdAt: new Date(createdAt),
-      updatedAt: new Date(createdAt),
-    });
+    return new ServiceOffering(
+        input.id,
+        input.organizationId,
+        input.serviceId,
+        input.unitId,
+        ServicePrice.create(input.price),
+        ServiceDuration.create(input.durationMinutes),
+        ServiceOfferingStatus.INACTIVE,
+        new Date(createdAt),
+        new Date(createdAt),
+    );
   }
-
-  get id(): string {
-    return this.state.id;
-  }
-
-  get organizationId(): string {
-    return this.state.organizationId;
-  }
-
-  get serviceId(): string {
-    return this.state.serviceId;
-  }
-
-  get unitId(): string {
-    return this.state.unitId;
-  }
-
+  
   get price(): string {
-    return this.state.price.value;
+    return this._price.value;
   }
-
+  
   get durationMinutes(): number {
-    return this.state.duration.value;
+    return this._duration.value;
   }
 
   get status(): ServiceOfferingStatus {
-    return this.state.status;
-  }
-
-  get createdAt(): Date {
-    return new Date(this.state.createdAt);
+    return this._status;
   }
 
   get updatedAt(): Date {
-    return new Date(this.state.updatedAt);
+    return new Date(this._updatedAt);
   }
 
   updatePrice(price: string): void {
-    this.state.price = ServicePrice.create(price);
+    this._price = ServicePrice.create(price);
     this.touch();
   }
 
   updateDuration(durationMinutes: number): void {
-    this.state.duration = ServiceDuration.create(durationMinutes);
+    this._duration = ServiceDuration.create(durationMinutes);
     this.touch();
   }
 
   activate(): void {
-    this.state.status = ServiceOfferingStatus.ACTIVE;
+    this._status = ServiceOfferingStatus.ACTIVE;
     this.touch();
   }
 
   deactivate(): void {
-    this.state.status = ServiceOfferingStatus.INACTIVE;
+    this._status = ServiceOfferingStatus.INACTIVE;
     this.touch();
   }
 
   private touch(): void {
-    this.state.updatedAt = new Date();
+    this._updatedAt = new Date();
   }
 }
 
