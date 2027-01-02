@@ -84,7 +84,7 @@ export class ServiceOffering extends AggregateRoot {
     const createdAt = input.createdAt ?? new Date();
     validateDate(createdAt);
 
-    return new ServiceOffering(
+    const serviceOffering = new ServiceOffering(
         input.id,
         input.organizationId,
         input.serviceId,
@@ -95,6 +95,8 @@ export class ServiceOffering extends AggregateRoot {
         new Date(createdAt),
         new Date(createdAt),
     );
+
+    return serviceOffering;
   }
   
   get price(): string {
