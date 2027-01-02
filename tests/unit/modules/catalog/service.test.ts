@@ -1,7 +1,5 @@
-import { beforeAll, describe, expect, it } from "vitest";
-import { Organization } from "@organization/domain/organization.js";
+import { describe, expect, it } from "vitest";
 import { Service } from "@catalog/domain/entities/service.js";
-import { randomUUIDv7 } from "node:crypto";
 import { ServiceStatus } from "@catalog/domain/value-objects/service-status.js";
 
 const organizationId = "01a2d263-4f4e-7772-ae2d-2ca01b5c6124";
