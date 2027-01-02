@@ -10,6 +10,7 @@ export type CatalogApplicationErrorCode =
     | "SERVICE_NOT_FOUND"
     | "SERVICE_OFFERING_NOT_FOUND"
     | "SERVICE_OFFERING_ALREADY_EXISTS"
+    | "UNIT_NOT_FOUND"
 
 /**
  * Base application error for the Catalog bounded context.
