@@ -5,10 +5,11 @@
  * @typedef {CatalogApplicationErrorCode}
  */
 export type CatalogApplicationErrorCode =
-    | "CATALOG_ITEM_NOT_FOUND"
-    | "INVALID_SERVICE_NAME"
-    | "DUPLICATE_CATALOG_ITEM"
-    | "INVALID_PRICE_FORMAT";    
+    | "INVALID_PAGINATION"
+    | "ORGANIZATION_NOT_FOUND"
+    | "SERVICE_NOT_FOUND"
+    | "SERVICE_OFFERING_NOT_FOUND"
+    | "SERVICE_OFFERING_ALREADY_EXISTS"
 
 /**
  * Base application error for the Catalog bounded context.
@@ -20,7 +21,7 @@ export type CatalogApplicationErrorCode =
  * @extends {Error}
  */
 export class CatalogApplicationError extends Error {
-    constructor(message: string, public readonly code: CatalogApplicationError) {
+    constructor(message: string, public readonly code: CatalogApplicationErrorCode) {
         super(message);
         this.name = "CatalogApplicationError";
     }
