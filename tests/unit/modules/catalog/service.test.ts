@@ -7,7 +7,7 @@ const serviceId      = "01a2d263-4f4e-7ec0-8f9e-3bfc45352871";
 
 describe('Catalog: Service Unit Tests', () => {
 
-    it('should creates a service with an organization', () => {
+    it('should create a service with an organization', () => {
         const service = Service.create({
             id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
             organizationId,
@@ -20,7 +20,7 @@ describe('Catalog: Service Unit Tests', () => {
         expect(service.name).toBe("Serviço Teste");
     });
 
-    it('should rejects an invalid service id', () => {
+    it('should reject an invalid service id', () => {
         expect(() => {
             Service.create({
                 id: "service-id",
@@ -30,7 +30,7 @@ describe('Catalog: Service Unit Tests', () => {
         }).toThrow("Service id must be a valid UUID");
     });
 
-    it('should rejects an invalid organization id', () => {
+    it('should reject an invalid organization id', () => {
         expect(() => {
             Service.create({
                 id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
@@ -40,7 +40,7 @@ describe('Catalog: Service Unit Tests', () => {
         }).toThrow("Service organization id must be a valid UUID");
     });
 
-    it('should rejects an invalid service name', () => {
+    it('should reject an invalid service name', () => {
         expect(() => {
             Service.create({
                 id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
@@ -50,7 +50,7 @@ describe('Catalog: Service Unit Tests', () => {
         }).toThrow("Service name must contain between 2 and 120 characters");
     });
 
-    it('should rejects an invalid service name (lower than min size allowed)', () => {
+    it('should reject an invalid service name (lower than min size allowed)', () => {
         expect(() => {
             Service.create({
                 id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
@@ -60,7 +60,7 @@ describe('Catalog: Service Unit Tests', () => {
         }).toThrow("Service name must contain between 2 and 120 characters");
     });
 
-    it('should rejects an invalid service name (greater than max size allowed)', () => {
+    it('should reject an invalid service name (greater than max size allowed)', () => {
         expect(() => {
             Service.create({
                 id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
@@ -99,7 +99,7 @@ describe('Catalog: Service Unit Tests', () => {
         expect(service.status).toBe(ServiceStatus.INACTIVE);
     });
 
-    it('should archives an existing service', () => {
+    it('should archive an existing service', () => {
         const service = Service.create({
             id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
             organizationId,
@@ -113,7 +113,7 @@ describe('Catalog: Service Unit Tests', () => {
         expect(service.status).toBe(ServiceStatus.ARCHIVED);
     });
 
-    it('should rejects an update on archived service', () => {
+    it('should reject an update on archived service', () => {
         const service = Service.create({
             id: "01a2d263-4f4e-7772-ae2d-2ca01b5c6124",
             organizationId,

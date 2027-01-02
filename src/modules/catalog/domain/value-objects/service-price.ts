@@ -6,10 +6,10 @@ export class ServicePrice {
     static create(value: string): ServicePrice {
         const normalized = value?.trim();
 
-        const nonNegativeDecimalNumber = /^\d{1,12}(\.\d{1,2})?$/;
-        const isInvalid = nonNegativeDecimalNumber.test(normalized);
+        const onlyPositivesDecimalNumber = /^\d{1,12}(\.\d{1,2})?$/;
+        const isValid = onlyPositivesDecimalNumber.test(normalized);
 
-        if(isInvalid){
+        if(!isValid){
             throw new CatalogDomainError(
                 "Service price must be a non-negative decimal with up to 2 decimal places",
                 "INVALID_SERVICE_PRICE"
